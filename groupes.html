@@ -18,6 +18,7 @@
             --slate-500: #64748b;
             --slate-900: #0f172a;
             --white: #ffffff;
+            --sidebar-width: 280px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
@@ -30,9 +31,9 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR (Identique à la page précédente pour la cohérence) */
+        /* --- SIDEBAR RESPONSIVE --- */
         aside {
-            width: 280px;
+            width: var(--sidebar-width);
             background: var(--white);
             border-right: 1px solid var(--slate-200);
             display: flex;
@@ -40,6 +41,7 @@
             padding: 32px;
             position: fixed;
             height: 100vh;
+            z-index: 100;
         }
 
         .logo-container {
@@ -54,36 +56,42 @@
             padding: 12px 0; color: var(--slate-500);
             font-weight: 500; font-size: 0.9rem;
         }
-        .step-item.completed { color: #10b981; } /* Vert pour les étapes finies */
+        .step-item.completed { color: #10b981; }
         .step-item.active { color: var(--primary); font-weight: 700; }
-        .step-item i { font-size: 1.1rem; }
 
-        /* MAIN CONTENT */
+        /* --- MAIN CONTENT --- */
         main {
-            margin-left: 280px;
+            margin-left: var(--sidebar-width);
             flex: 1;
-            padding: 64px 80px;
-            max-width: 1000px;
+            padding: 40px 5%;
+            width: 100%;
         }
 
         .header-meta { margin-bottom: 40px; }
-        .header-meta h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.8px; }
-        .header-meta p { color: var(--slate-500); margin-top: 8px; }
+        .header-meta h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.8px; color: var(--primary); }
+        .header-meta p { color: var(--slate-500); margin-top: 8px; font-size: 1rem; }
 
-        /* CONFIGURATION CARD */
+        /* --- CONFIG GRID (PC: 2 colonnes / Mobile: 1 colonne) --- */
         .config-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
             align-items: start;
         }
 
-        .settings-card {
+        .settings-card, .stats-panel {
             background: var(--white);
             border: 1px solid var(--slate-200);
-            border-radius: 16px;
-            padding: 40px;
+            border-radius: 20px;
+            padding: 32px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .stats-panel {
+            background: var(--slate-900);
+            color: var(--white);
+            border: none;
         }
 
         .label-pro {
@@ -91,87 +99,119 @@
             font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             color: var(--slate-500);
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
-        /* Input géant pour le nombre */
+        /* --- CONTROLE NUMERIQUE --- */
         .number-control {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 24px;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
             background: var(--slate-50);
-            padding: 20px;
-            border-radius: 12px;
+            padding: 24px;
+            border-radius: 16px;
         }
 
         .number-control input {
-            width: 80px;
+            width: 100px;
             border: none;
             background: transparent;
-            font-size: 3rem;
+            font-size: 3.5rem;
             font-weight: 800;
             color: var(--primary);
             text-align: center;
             outline: none;
         }
 
-        /* STATS PANEL */
-        .stats-panel {
-            background: var(--slate-900);
-            border-radius: 16px;
-            padding: 32px;
-            color: var(--white);
+        .btn-step {
+            border: none;
+            background: var(--white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: 0.2s;
         }
+        .btn-step:hover { background: var(--primary); color: var(--white); }
 
+        /* --- STATS --- */
         .stat-row {
             display: flex;
             justify-content: space-between;
             padding: 16px 0;
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
-        .stat-row:last-child { border: none; }
-        
-        .stat-label { color: var(--slate-500); font-size: 0.9rem; }
-        .stat-value { font-weight: 700; font-size: 1.1rem; }
+        .stat-label { color: var(--slate-500); font-size: 0.95rem; }
+        .stat-value { font-weight: 700; font-size: 1.2rem; }
         .stat-value.highlight { color: var(--accent); }
 
-        /* BUTTONS */
+        /* --- ACTIONS --- */
         .actions {
-            margin-top: 40px;
+            margin-top: 48px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
         }
 
         .btn-back {
             text-decoration: none;
             color: var(--slate-500);
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.9rem;
-            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            transition: 0.3s;
+            background: white;
         }
-        .btn-back:hover { color: var(--primary); }
+        .btn-back:hover { color: var(--primary); border-color: var(--primary); background: var(--slate-50); }
 
         .btn-primary {
             background: var(--primary);
             color: var(--white);
             border: none;
-            padding: 16px 32px;
-            border-radius: 8px;
-            font-weight: 600;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 12px;
             transition: 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 51, 102, 0.3);
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 51, 102, 0.2); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 25px -5px rgba(0, 51, 102, 0.4); }
 
-        /* Masquer les flèches */
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            aside {
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--slate-200);
+            }
+            .logo-container { margin-bottom: 0; }
+            .step-item { display: none; } /* On cache les étapes sur mobile pour gagner de la place */
+            main { margin-left: 0; padding: 32px 20px; }
+            .header-meta h1 { font-size: 1.6rem; }
+            .actions { flex-direction: column-reverse; }
+            .btn-back, .btn-primary { width: 100%; justify-content: center; }
+        }
+
         input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     </style>
 </head>
@@ -190,21 +230,21 @@
 
     <main>
         <div class="header-meta">
-            <p id="courseDisplay" style="text-transform: uppercase; font-weight: 700; font-size: 0.8rem; color: var(--accent); letter-spacing: 1px; margin-bottom: 5px;">CHARGEMENT...</p>
+            <p id="courseDisplay" style="text-transform: uppercase; font-weight: 800; font-size: 0.75rem; color: var(--accent); letter-spacing: 1.5px; margin-bottom: 10px;">CHARGEMENT...</p>
             <h1>Segmentation des groupes</h1>
-            <p>Définissez la structure de répartition pour cette session de travaux pratiques.</p>
+            <p>Définissez la structure de répartition pour cette session.</p>
         </div>
 
         <div class="config-grid">
             <div class="settings-card">
                 <label class="label-pro">Nombre de groupes souhaités</label>
                 <div class="number-control">
-                    <button onclick="changeNum(-1)" style="border:none; background:none; cursor:pointer; font-size:1.5rem; color:var(--slate-500)"><i class="fas fa-minus-circle"></i></button>
+                    <button class="btn-step" onclick="changeNum(-1)"><i class="fas fa-minus"></i></button>
                     <input type="number" id="numGroups" value="4" oninput="updateStats()">
-                    <button onclick="changeNum(1)" style="border:none; background:none; cursor:pointer; font-size:1.5rem; color:var(--slate-500)"><i class="fas fa-plus-circle"></i></button>
+                    <button class="btn-step" onclick="changeNum(1)"><i class="fas fa-plus"></i></button>
                 </div>
-                <p style="font-size: 0.8rem; color: var(--slate-500); text-align: center;">
-                    Utilisez les boutons ou saisissez directement le chiffre.
+                <p style="font-size: 0.85rem; color: var(--slate-500); text-align: center; font-weight: 500;">
+                    Ajustez le nombre selon vos besoins logistiques.
                 </p>
             </div>
 
@@ -218,7 +258,7 @@
                     <span class="stat-label">Moyenne par groupe</span>
                     <span class="stat-value highlight" id="perGroup">0</span>
                 </div>
-                <div class="stat-row">
+                <div class="stat-row" style="border: none;">
                     <span class="stat-label">Reliquat (Reste)</span>
                     <span class="stat-value" id="rest">0</span>
                 </div>
@@ -226,7 +266,9 @@
         </div>
 
         <div class="actions">
-            <a href="etudiants.html" class="btn-back"><i class="fas fa-arrow-left"></i> Modifier la liste</a>
+            <a href="etudiants.html" class="btn-back">
+                <i class="fas fa-chevron-left"></i> MODIFIER LA LISTE
+            </a>
             <button class="btn-primary" onclick="saveAndNext()">
                 Étape suivante : Chefs de groupe <i class="fas fa-user-tie"></i>
             </button>
@@ -234,7 +276,6 @@
     </main>
 
     <script>
-        // Récupération des données précédentes
         const students = JSON.parse(sessionStorage.getItem("students") || "[]");
         const course = sessionStorage.getItem("courseName") || "Cours Non Défini";
         const promo = sessionStorage.getItem("promotionName") || "";
@@ -253,7 +294,6 @@
         function updateStats() {
             const n = parseInt(document.getElementById('numGroups').value) || 1;
             const total = students.length;
-            
             const perGroup = Math.floor(total / n);
             const rest = total % n;
 
@@ -265,7 +305,6 @@
             const n = document.getElementById('numGroups').value;
             sessionStorage.setItem("numGroups", n);
             
-            // Transition pro
             const btn = document.querySelector('.btn-primary');
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Initialisation...';
             
@@ -274,7 +313,6 @@
             }, 800);
         }
 
-        // Init au lancement
         updateStats();
     </script>
 </body>

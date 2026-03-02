@@ -19,6 +19,7 @@
             --slate-500: #64748b;
             --slate-900: #0f172a;
             --white: #ffffff;
+            --sidebar-width: 280px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
@@ -31,8 +32,9 @@
             min-height: 100vh;
         }
 
+        /* --- SIDEBAR --- */
         aside {
-            width: 280px;
+            width: var(--sidebar-width);
             background: var(--white);
             border-right: 1px solid var(--slate-200);
             display: flex;
@@ -40,6 +42,7 @@
             padding: 32px;
             position: fixed;
             height: 100vh;
+            z-index: 100;
         }
 
         .logo-container { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; }
@@ -50,41 +53,157 @@
         .step-item.completed { color: var(--success); }
         .step-item.active { color: var(--primary); font-weight: 700; }
 
-        main { margin-left: 280px; flex: 1; padding: 64px 80px; max-width: 1000px; }
-        .header-meta { margin-bottom: 32px; }
-        .header-meta h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.8px; }
+        /* --- MAIN CONTENT --- */
+        main { 
+            margin-left: var(--sidebar-width); 
+            flex: 1; 
+            padding: 40px 5%; 
+            width: 100%;
+        }
 
-        .selection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .header-meta { margin-bottom: 32px; }
+        .header-meta h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.8px; color: var(--primary); }
+        .header-meta p { color: var(--slate-500); margin-top: 5px; font-size: 1rem; }
+
+        /* --- SELECTION GRID RESPONSIVE --- */
+        .selection-grid { 
+            display: grid; 
+            grid-template-columns: 1.2fr 0.8fr; 
+            gap: 24px; 
+            margin-bottom: 30px;
+        }
 
         .search-panel {
             background: var(--white);
             border: 1px solid var(--slate-200);
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 24px;
             display: flex;
             flex-direction: column;
-            height: 550px;
+            height: 600px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
 
         .search-input-wrapper { position: relative; margin-bottom: 20px; }
-        .search-input-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--slate-500); }
-        .search-field { width: 100%; padding: 12px 12px 12px 40px; border: 1px solid var(--slate-200); border-radius: 8px; background: var(--slate-50); outline: none; }
+        .search-input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--slate-500); }
+        .search-field { 
+            width: 100%; 
+            padding: 14px 14px 14px 45px; 
+            border: 1px solid var(--slate-200); 
+            border-radius: 12px; 
+            background: var(--slate-50); 
+            outline: none;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .search-field:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.05); }
 
-        .student-list { flex: 1; overflow-y: auto; border-top: 1px solid var(--slate-100); }
-        .student-item { padding: 12px; border-bottom: 1px solid var(--slate-100); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .student-list { flex: 1; overflow-y: auto; border-top: 1px solid var(--slate-100); padding-right: 5px; }
+        .student-item { 
+            padding: 14px; 
+            border-bottom: 1px solid var(--slate-100); 
+            cursor: pointer; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-radius: 8px;
+            transition: 0.2s;
+            margin: 4px 0;
+        }
         .student-item:hover { background: var(--slate-50); }
-        .student-item.selected { background: var(--slate-100); color: var(--primary); font-weight: 600; }
+        .student-item.selected { background: var(--slate-100); color: var(--primary); font-weight: 700; border-left: 4px solid var(--primary); }
+        .student-item i { font-size: 1.2rem; color: var(--slate-200); }
+        .student-item.selected i { color: var(--primary); }
 
-        .leaders-panel { background: var(--slate-900); border-radius: 16px; padding: 32px; color: white; display: flex; flex-direction: column; }
-        .label-pro { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); margin-bottom: 20px; display: block; }
+        .leaders-panel { 
+            background: var(--slate-900); 
+            border-radius: 20px; 
+            padding: 32px; 
+            color: white; 
+            display: flex; 
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
 
-        .leader-badge { background: rgba(255,255,255,0.1); padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; }
-        .leader-badge i { color: var(--accent); cursor: pointer; }
+        .label-pro { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--slate-500); margin-bottom: 24px; display: block; letter-spacing: 1px; }
 
-        .counter-box { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
-        .btn-primary { background: var(--accent); color: var(--slate-900); border: none; padding: 16px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-top: 32px; transition: 0.3s; }
-        .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; filter: grayscale(1); }
-        .btn-success { background: var(--success) !important; color: white !important; }
+        .leader-badge { 
+            background: rgba(255,255,255,0.08); 
+            padding: 14px 18px; 
+            border-radius: 12px; 
+            margin-bottom: 12px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .leader-badge i { color: var(--accent); cursor: pointer; font-size: 1.1rem; }
+        .leader-badge span { font-weight: 600; }
+
+        .counter-box { margin-top: auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+        
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: var(--slate-500);
+            font-weight: 700;
+            padding: 16px 24px;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            background: white;
+            transition: 0.3s;
+        }
+        .btn-back:hover { background: var(--slate-50); color: var(--primary); }
+
+        .btn-primary { 
+            background: var(--accent); 
+            color: var(--slate-900); 
+            border: none; 
+            padding: 18px 32px; 
+            border-radius: 14px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            transition: 0.3s;
+            box-shadow: 0 8px 15px rgba(243, 156, 18, 0.2);
+            flex: 1;
+            justify-content: center;
+        }
+        .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; filter: grayscale(1); transform: none !important; }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 12px 20px rgba(243, 156, 18, 0.3); }
+        .btn-success { background: var(--success) !important; color: white !important; box-shadow: 0 8px 15px rgba(16, 185, 129, 0.2) !important; }
+
+        /* --- MOBILE OPTIMIZATION --- */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            aside {
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--slate-200);
+            }
+            .step-item { display: none; }
+            .logo-container { margin-bottom: 0; }
+            main { margin-left: 0; padding: 32px 20px; }
+            .selection-grid { grid-template-columns: 1fr; }
+            .search-panel { height: 450px; }
+            .footer-actions { flex-direction: column-reverse; }
+            .btn-back, .btn-primary { width: 100%; text-align: center; }
+        }
+
+        /* Scrollbar stylisée */
+        .student-list::-webkit-scrollbar { width: 6px; }
+        .student-list::-webkit-scrollbar-thumb { background: var(--slate-200); border-radius: 10px; }
     </style>
 </head>
 <body>
@@ -103,7 +222,7 @@
     <main>
         <div class="header-meta">
             <h1>Désignation des Leaders</h1>
-            <p>Sélectionnez exactement <strong id="neededCount">...</strong> chefs pour finaliser.</p>
+            <p>Sélectionnez exactement <strong id="neededCount" style="color:var(--accent)">...</strong> chefs pour finaliser.</p>
         </div>
 
         <div class="selection-grid">
@@ -118,18 +237,22 @@
             <div class="leaders-panel">
                 <label class="label-pro">Leaders Sélectionnés</label>
                 <div id="selectedLeaders"></div>
+                
                 <div class="counter-box">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>Objectif :</span> <span id="targetCount">0</span>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--slate-500); font-size: 0.9rem;">
+                        <span>Objectif de groupes :</span> <span id="targetCount">0</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; font-weight: 700;">
-                        <span>Sélectionnés :</span> <span id="currentCount">0</span>
+                    <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem;">
+                        <span>Sélectionnés :</span> <span id="currentCount" style="color:var(--accent)">0</span>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="footer-actions">
+            <a href="segmentation.html" class="btn-back">
+                <i class="fas fa-chevron-left"></i> RETOUR
+            </a>
             <button id="finishBtn" class="btn-primary" onclick="generate()" disabled>
                 Sélectionnez les chefs <i class="fas fa-magic"></i>
             </button>
@@ -137,7 +260,7 @@
     </main>
 
     <script>
-        // 1. RÉCUPÉRATION DES DONNÉES
+        // RÉCUPÉRATION DES DONNÉES
         const rawData = sessionStorage.getItem("students");
         const students = rawData ? JSON.parse(rawData).sort() : [];
         const numGroups = parseInt(sessionStorage.getItem("numGroups") || "2");
@@ -177,8 +300,7 @@
                 leaders = leaders.filter(l => l !== name);
             } else {
                 if (leaders.length >= numGroups) {
-                    alert(`Vous avez déjà sélectionné les ${numGroups} chefs.`);
-                    return;
+                    return; // On ne fait rien si l'objectif est atteint
                 }
                 leaders.push(name);
             }
@@ -215,12 +337,11 @@
         function generate() {
             sessionStorage.setItem("leaders", JSON.stringify(leaders));
             const btn = document.getElementById('finishBtn');
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Génération en cours...';
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Génération des résultats...';
             
-            // REDIRECTION CORRIGÉE : Point vers "resultat.html" sans "s"
             setTimeout(() => {
                 window.location.href = "resume.html"; 
-            }, 800);
+            }, 1000);
         }
 
         updateUI(); 

@@ -5,282 +5,254 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UNIMAR - Résumé de la Session</title>
     
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
         :root {
-            --unimar-blue: #004e92;
-            --unimar-blue-dark: #003366;
-            --unimar-gold: #f39c12;
-            --unimar-gold-light: #f1c40f;
-            --bg-light: #f4f7f6;
-            --white: #ffffff;
+            --primary: #003366;
+            --accent: #f39c12;
+            --success: #10b981;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
             --slate-500: #64748b;
+            --slate-900: #0f172a;
+            --white: #ffffff;
+            --sidebar-width: 280px;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
 
         body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
-            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-900);
             display: flex;
-            justify-content: center;
-            align-items: center;
             min-height: 100vh;
-            color: #2c3e50;
         }
 
+        /* --- SIDEBAR COHÉRENTE --- */
+        aside {
+            width: var(--sidebar-width);
+            background: var(--white);
+            border-right: 1px solid var(--slate-200);
+            display: flex;
+            flex-direction: column;
+            padding: 32px;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; }
+        .logo-container img { width: 32px; height: 32px; border-radius: 6px; }
+        .logo-container h2 { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+
+        .step-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; color: var(--slate-500); font-weight: 500; font-size: 0.9rem; }
+        .step-item.completed { color: var(--success); }
+        .step-item.active { color: var(--primary); font-weight: 700; }
+
+        /* --- MAIN CONTENT --- */
+        main { 
+            margin-left: var(--sidebar-width); 
+            flex: 1; 
+            padding: 40px 5%; 
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrage du résumé */
+        }
+
+        .summary-container {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .header-meta { margin-bottom: 32px; text-align: left; width: 100%; }
+        .header-meta h1 { font-size: 2.2rem; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+
+        /* --- CARTE DE RÉSUMÉ --- */
         .summary-card {
             background: var(--white);
-            width: 90%;
-            max-width: 550px;
-            border-radius: 20px;
-            box-shadow: 0 15px 45px rgba(0, 78, 146, 0.15);
+            border-radius: 24px;
             padding: 40px;
+            border: 1px solid var(--slate-200);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
             position: relative;
-            overflow: hidden;
-            border-top: 6px solid var(--unimar-gold);
         }
 
-        /* Filigrane décoratif en arrière-plan */
-        .summary-card::after {
-            content: "\f19d"; 
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            font-size: 150px;
-            color: rgba(0, 78, 146, 0.03);
-            pointer-events: none;
-        }
-
-        h2 {
-            color: var(--unimar-blue);
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-weight: 800;
-        }
-
-        .stats-grid {
+        .stats-row {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: 1fr 1fr;
             gap: 20px;
             margin-bottom: 30px;
         }
 
-        .stat-item {
-            background: #f8fbff;
-            padding: 20px;
+        .stat-box {
+            background: var(--slate-50);
+            padding: 24px;
             border-radius: 16px;
-            border: 1px solid #e1e8f0;
             text-align: center;
-            transition: 0.3s ease;
         }
 
-        .stat-item:hover {
-            transform: translateY(-5px);
-            border-color: var(--unimar-blue);
-            background: var(--white);
-        }
-
-        .stat-label {
-            font-size: 0.75rem;
-            color: var(--slate-500);
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--unimar-blue);
-        }
+        .stat-label { font-size: 0.75rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 1px; }
+        .stat-value { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin-top: 5px; }
 
         .leaders-section {
-            background: #fdfcf0;
-            padding: 25px;
+            background: #FFFDF5;
+            border: 1px solid #FEF3C7;
             border-radius: 16px;
-            margin-bottom: 35px;
-            border-left: 5px solid var(--unimar-gold);
+            padding: 24px;
+            margin-bottom: 30px;
         }
 
-        .leaders-header {
+        .section-title {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 15px;
-            color: var(--unimar-blue-dark);
             font-weight: 700;
+            color: #92400E;
+            margin-bottom: 15px;
             font-size: 0.95rem;
-            text-transform: uppercase;
         }
 
-        .leaders-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
+        .tags-container { display: flex; flex-wrap: wrap; gap: 10px; }
         .leader-tag {
-            background: var(--white);
-            border: 1px solid var(--unimar-blue);
-            color: var(--unimar-blue);
-            padding: 8px 14px;
-            border-radius: 8px;
+            background: white;
+            border: 1px solid #FDE68A;
+            padding: 8px 16px;
+            border-radius: 10px;
             font-size: 0.85rem;
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
         }
 
+        /* --- BOUTONS --- */
         .btn-mix {
             width: 100%;
-            background: var(--unimar-blue);
+            background: var(--primary);
             color: white;
             border: none;
             padding: 20px;
-            border-radius: 14px;
+            border-radius: 16px;
             font-size: 1.1rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 15px;
-            box-shadow: 0 10px 20px rgba(0, 78, 146, 0.2);
+            gap: 12px;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 51, 102, 0.2);
         }
 
-        .btn-mix:hover {
-            background: var(--unimar-blue-dark);
-            box-shadow: 0 15px 25px rgba(0, 78, 146, 0.3);
-            transform: scale(1.02);
-        }
+        .btn-mix:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(0, 51, 102, 0.3); }
 
-        .btn-mix i {
-            color: var(--unimar-gold);
-            font-size: 1.2rem;
-        }
-
-        .re-edit {
+        .btn-back-link {
+            display: block;
             text-align: center;
             margin-top: 25px;
-        }
-
-        .re-edit a {
-            color: var(--slate-500);
             text-decoration: none;
-            font-size: 0.9rem;
+            color: var(--slate-500);
             font-weight: 600;
-            transition: 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            font-size: 0.9rem;
+            transition: 0.2s;
         }
+        .btn-back-link:hover { color: var(--primary); }
 
-        .re-edit a:hover {
-            color: var(--unimar-blue);
-        }
-
-        /* Animation de pulsation pour l'icône magic */
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-        .fa-wand-magic-sparkles {
-            animation: pulse 2s infinite;
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            aside { position: static; width: 100%; height: auto; padding: 20px; border-bottom: 1px solid var(--slate-200); }
+            .step-item { display: none; }
+            main { margin-left: 0; padding: 30px 20px; }
+            .header-meta h1 { font-size: 1.7rem; text-align: center; }
+            .stats-row { grid-template-columns: 1fr; }
+            .summary-card { padding: 25px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="summary-card" data-aos="zoom-in" data-aos-duration="800">
-        <h2><i class="fas fa-clipboard-check"></i> Prêt pour le mixage</h2>
-
-        <div class="stats-grid">
-            <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
-                <div class="stat-label">Total Étudiants</div>
-                <div class="stat-value" id="count-students">0</div>
-            </div>
-            <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
-                <div class="stat-label">Nombre de Groupes</div>
-                <div class="stat-value" id="count-groups">0</div>
-            </div>
+    <aside>
+        <div class="logo-container">
+            <img src="img/cropped-UNIM-RDC.png" alt="UNIM">
+            <h2>UNIMAR SYSTEM</h2>
         </div>
+        <div class="step-item completed"><i class="fa-solid fa-circle-check"></i> <span>Conditions</span></div>
+        <div class="step-item completed"><i class="fa-solid fa-circle-check"></i> <span>Configuration</span></div>
+        <div class="step-item completed"><i class="fa-solid fa-circle-check"></i> <span>Segmentation</span></div>
+        <div class="step-item active"><i class="fa-solid fa-circle-dot"></i> <span>Résumé Final</span></div>
+    </aside>
 
-        <div class="leaders-section" data-aos="fade-up" data-aos-delay="400">
-            <div class="leaders-header">
-                <i class="fas fa-crown" style="color:var(--unimar-gold)"></i> Chefs de groupe désignés
+    <main>
+        <div class="summary-container">
+            <div class="header-meta">
+                <h1>Prêt pour le mixage</h1>
+                <p style="color:var(--slate-500)">Vérifiez les paramètres avant de générer les listes.</p>
             </div>
-            <div class="leaders-tags" id="leaders-list">
+
+            <div class="summary-card">
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-label">Effectif Total</div>
+                        <div class="stat-value" id="count-students">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Groupes Prévus</div>
+                        <div class="stat-value" id="count-groups">0</div>
+                    </div>
                 </div>
+
+                <div class="leaders-section">
+                    <div class="section-title">
+                        <i class="fas fa-crown" style="color:var(--accent)"></i> Leaders confirmés
+                    </div>
+                    <div class="tags-container" id="leaders-list">
+                        </div>
+                </div>
+
+                <button class="btn-mix" onclick="startMixing()">
+                    Générer les listes finales <i class="fas fa-wand-magic-sparkles"></i>
+                </button>
+
+                <a href="chefs.html" class="btn-back-link">
+                    <i class="fas fa-arrow-left"></i> Retour à la désignation
+                </a>
+            </div>
         </div>
+    </main>
 
-        <button class="btn-mix" onclick="startMixing()">
-            Générer les listes finales <i class="fas fa-wand-magic-sparkles"></i>
-        </button>
-
-        <div class="re-edit">
-            <a href="chefs.html"><i class="fas fa-arrow-left"></i> Retour à la désignation</a>
-        </div>
-    </div>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // Initialisation des animations
-        AOS.init({ once: true });
-
-        // 1. Récupération des données sécurisée
+        // RÉCUPÉRATION DES DONNÉES
         const students = JSON.parse(sessionStorage.getItem("students") || "[]");
         const numGroups = parseInt(sessionStorage.getItem("numGroups") || "0");
         const leaders = JSON.parse(sessionStorage.getItem("leaders") || "[]");
 
-        // 2. Mise à jour des compteurs
         document.getElementById("count-students").innerText = students.length;
         document.getElementById("count-groups").innerText = numGroups;
 
-        // 3. Affichage élégant des leaders
         const container = document.getElementById("leaders-list");
         if(leaders.length > 0) {
             leaders.forEach(name => {
                 const tag = document.createElement("div");
                 tag.className = "leader-tag";
-                tag.innerHTML = `<i class="fas fa-user-check" style="color:var(--unimar-gold)"></i> ${name}`;
+                tag.innerHTML = `<i class="fas fa-user-check" style="color:var(--success); font-size:0.7rem"></i> ${name}`;
                 container.appendChild(tag);
             });
         } else {
-            container.innerHTML = "<em style='color:#94a3b8; font-size:0.9rem;'>Aucun chef spécifique sélectionné (répartition aléatoire).</em>";
+            container.innerHTML = "<em style='color:var(--slate-500); font-size:0.85rem;'>Aucun chef sélectionné.</em>";
         }
 
-        // 4. Logique de mixage et redirection
         function startMixing() {
             const btn = document.querySelector('.btn-mix');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-sync fa-spin"></i> Mixage intelligent en cours...';
             
-            // Verrouillage du bouton
-            btn.style.pointerEvents = "none";
-            btn.style.opacity = "0.8";
-            btn.innerHTML = '<i class="fas fa-sync fa-spin" style="color:white"></i> Mixage intelligent...';
-            
-            // Petit délai pour l'effet "calcul"
             setTimeout(() => {
-                // Redirection vers le fichier resultat.html (orthographe exacte de ton VS Code)
                 window.location.href = "resultat.html";
             }, 1500);
-        }
-
-        // Vérification de sécurité : si pas de données, retour au début
-        if(students.length === 0) {
-            console.warn("Aucune donnée trouvée. Redirection...");
-            // window.location.href = "index.html"; // Optionnel
         }
     </script>
 </body>

@@ -18,7 +18,7 @@
         body { 
             background: var(--print-bg); 
             margin: 0; 
-            padding: 40px 20px; 
+            padding: 80px 20px 40px 20px; /* Ajusté pour laisser place à la nav mobile */
             font-family: "Segoe UI", "Arial", sans-serif; 
         }
         
@@ -47,6 +47,7 @@
             padding: 10px 25px;
             border-radius: 50px;
             backdrop-filter: blur(5px);
+            width: max-content;
         }
 
         .btn-action { 
@@ -63,6 +64,7 @@
             transition: 0.3s;
             text-transform: uppercase;
             font-size: 12px;
+            white-space: nowrap;
         }
 
         .btn-action:hover {
@@ -172,6 +174,34 @@
         }
         .sig-box { text-align: center; font-size: 12px; font-weight: bold; }
 
+        /* =============================================
+           AJUSTEMENTS UNIQUEMENT POUR TELEPHONE
+           ============================================= */
+        @media screen and (max-width: 210mm) {
+            body { padding: 80px 5px 20px 5px; }
+            .a4-page { 
+                width: 100%; 
+                min-height: auto; 
+                padding: 10mm 5mm; 
+            }
+            .print-nav { 
+                width: 95%; 
+                gap: 5px; 
+                padding: 8px 10px;
+                top: 10px;
+            }
+            .btn-action { 
+                padding: 8px 10px; 
+                font-size: 10px; 
+                gap: 4px; 
+            }
+            .btn-action span { display: none; } /* On cache le texte si c'est trop petit */
+            
+            .header-text h1 { font-size: 14px; }
+            .header-text h2 { font-size: 15px; }
+            .logo-side img { width: 50px; }
+        }
+
         @media print {
             body { background: white; padding: 0; }
             .a4-page { box-shadow: none; margin: 0; width: 100%; border: none; }
@@ -184,13 +214,13 @@
 
 <div class="print-nav">
     <button class="btn-action" onclick="window.location.reload();">
-        <i class="fas fa-random"></i> Re-mélanger
+        <i class="fas fa-random"></i> <span>Re-mélanger</span>
     </button>
     <button class="btn-action" onclick="window.print()">
-        <i class="fas fa-print"></i> Imprimer PDF
+        <i class="fas fa-print"></i> <span>Imprimer PDF</span>
     </button>
     <button class="btn-action" onclick="window.location.href='index.html'">
-        <i class="fas fa-home"></i> Accueil
+        <i class="fas fa-home"></i> <span>Accueil</span>
     </button>
 </div>
 
@@ -215,8 +245,7 @@
         <strong>ANNÉE ACADÉMIQUE :</strong> 2025-2026
     </div>
 
-    <div id="container-groupes">
-        </div>
+    <div id="container-groupes"></div>
 
     <div class="signature-area">
         <div class="sig-box">
@@ -228,14 +257,12 @@
 
 <script>
     function genererListes() {
-        // 1. Récupération des données
         const students = JSON.parse(sessionStorage.getItem("students") || "[]");
         const leaders = JSON.parse(sessionStorage.getItem("leaders") || "[]");
         const promo = sessionStorage.getItem("promoName") || "L1 LMD";
         const course = sessionStorage.getItem("courseName") || "Informatique Générale";
         const nGroupes = parseInt(sessionStorage.getItem("numGroups") || "2");
 
-        // Remplissage des infos
         document.getElementById("promo-display").innerText = promo;
         document.getElementById("course-name").innerText = course;
         document.getElementById("current-date").innerText = new Date().toLocaleDateString('fr-FR');
@@ -245,26 +272,22 @@
             return;
         }
 
-        // 2. Logique de répartition
         let membresSimples = students
             .filter(s => !leaders.includes(s))
             .sort(() => Math.random() - 0.5);
 
         let groupes = Array.from({ length: nGroupes }, () => []);
 
-        // Assigner les chefs
         leaders.forEach((chef, i) => {
             if (i < nGroupes) {
                 groupes[i].push({ nom: chef, role: 'CHEF' });
             }
         });
 
-        // Distribuer les autres
         membresSimples.forEach((m, i) => {
             groupes[i % nGroupes].push({ nom: m, role: 'MEMBRE' });
         });
 
-        // 3. Rendu visuel
         let html = "";
         groupes.forEach((groupe, index) => {
             html += `
@@ -281,7 +304,7 @@
                         ${p.nom} 
                         ${p.role === 'CHEF' ? `
                             <span class="badge-chef">
-                                <i class="fas fa-crown"></i> Chef de Groupe
+                                <i class="fas fa-crown"></i> Chef
                             </span>` : ''}
                     </td>
                 </tr>`;
