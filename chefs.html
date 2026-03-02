@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIM-RDC | Désignation des Leaders</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #003366;
+            --accent: #f39c12;
+            --success: #10b981;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-500: #64748b;
+            --slate-900: #0f172a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-900);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        aside {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--slate-200);
+            display: flex;
+            flex-direction: column;
+            padding: 32px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; }
+        .logo-container img { width: 32px; height: 32px; border-radius: 6px; }
+        .logo-container h2 { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+
+        .step-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; color: var(--slate-500); font-weight: 500; font-size: 0.9rem; }
+        .step-item.completed { color: var(--success); }
+        .step-item.active { color: var(--primary); font-weight: 700; }
+
+        main { margin-left: 280px; flex: 1; padding: 64px 80px; max-width: 1000px; }
+        .header-meta { margin-bottom: 32px; }
+        .header-meta h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.8px; }
+
+        .selection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+        .search-panel {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            height: 550px;
+        }
+
+        .search-input-wrapper { position: relative; margin-bottom: 20px; }
+        .search-input-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--slate-500); }
+        .search-field { width: 100%; padding: 12px 12px 12px 40px; border: 1px solid var(--slate-200); border-radius: 8px; background: var(--slate-50); outline: none; }
+
+        .student-list { flex: 1; overflow-y: auto; border-top: 1px solid var(--slate-100); }
+        .student-item { padding: 12px; border-bottom: 1px solid var(--slate-100); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .student-item:hover { background: var(--slate-50); }
+        .student-item.selected { background: var(--slate-100); color: var(--primary); font-weight: 600; }
+
+        .leaders-panel { background: var(--slate-900); border-radius: 16px; padding: 32px; color: white; display: flex; flex-direction: column; }
+        .label-pro { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); margin-bottom: 20px; display: block; }
+
+        .leader-badge { background: rgba(255,255,255,0.1); padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+        .leader-badge i { color: var(--accent); cursor: pointer; }
+
+        .counter-box { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .btn-primary { background: var(--accent); color: var(--slate-900); border: none; padding: 16px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-top: 32px; transition: 0.3s; }
+        .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; filter: grayscale(1); }
+        .btn-success { background: var(--success) !important; color: white !important; }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="logo-container">
+            <img src="img/cropped-UNIM-RDC.png" alt="UNIM">
+            <h2>UNIMAR SYSTEM</h2>
+        </div>
+        <div class="step-item completed"><i class="fa-solid fa-circle-check"></i> <span>Conditions</span></div>
+        <div class="step-item completed"><i class="fa-solid fa-circle-check"></i> <span>Configuration</span></div>
+        <div class="step-item completed"><i class="fa-solid fa-circle-check"></i> <span>Segmentation</span></div>
+        <div class="step-item active"><i class="fa-solid fa-circle-dot"></i> <span>Désignation</span></div>
+    </aside>
+
+    <main>
+        <div class="header-meta">
+            <h1>Désignation des Leaders</h1>
+            <p>Sélectionnez exactement <strong id="neededCount">...</strong> chefs pour finaliser.</p>
+        </div>
+
+        <div class="selection-grid">
+            <div class="search-panel">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-field" id="searchBox" placeholder="Rechercher un étudiant..." onkeyup="filterList()">
+                </div>
+                <div class="student-list" id="listContainer"></div>
+            </div>
+
+            <div class="leaders-panel">
+                <label class="label-pro">Leaders Sélectionnés</label>
+                <div id="selectedLeaders"></div>
+                <div class="counter-box">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Objectif :</span> <span id="targetCount">0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                        <span>Sélectionnés :</span> <span id="currentCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <button id="finishBtn" class="btn-primary" onclick="generate()" disabled>
+                Sélectionnez les chefs <i class="fas fa-magic"></i>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // 1. RÉCUPÉRATION DES DONNÉES
+        const rawData = sessionStorage.getItem("students");
+        const students = rawData ? JSON.parse(rawData).sort() : [];
+        const numGroups = parseInt(sessionStorage.getItem("numGroups") || "2");
+        let leaders = [];
+
+        document.getElementById('targetCount').innerText = numGroups;
+        document.getElementById('neededCount').innerText = numGroups;
+
+        function renderList() {
+            const container = document.getElementById('listContainer');
+            container.innerHTML = '';
+            
+            if(students.length === 0) {
+                container.innerHTML = '<p style="padding:20px; color:red;">Erreur : Liste vide.</p>';
+                return;
+            }
+
+            students.forEach(name => {
+                const isSelected = leaders.includes(name);
+                const div = document.createElement('div');
+                div.className = `student-item ${isSelected ? 'selected' : ''}`;
+                div.innerHTML = `<span>${name}</span> <i class="fas ${isSelected ? 'fa-check-circle' : 'fa-plus-circle'}"></i>`;
+                div.onclick = () => toggleLeader(name);
+                container.appendChild(div);
+            });
+        }
+
+        function filterList() {
+            const query = document.getElementById('searchBox').value.toLowerCase();
+            document.querySelectorAll('.student-item').forEach(item => {
+                item.style.display = item.innerText.toLowerCase().includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        function toggleLeader(name) {
+            if (leaders.includes(name)) {
+                leaders = leaders.filter(l => l !== name);
+            } else {
+                if (leaders.length >= numGroups) {
+                    alert(`Vous avez déjà sélectionné les ${numGroups} chefs.`);
+                    return;
+                }
+                leaders.push(name);
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            renderList();
+            const container = document.getElementById('selectedLeaders');
+            container.innerHTML = '';
+            
+            leaders.forEach(name => {
+                const badge = document.createElement('div');
+                badge.className = 'leader-badge';
+                badge.innerHTML = `<span>${name}</span> <i class="fas fa-times-circle" onclick="toggleLeader('${name}')"></i>`;
+                container.appendChild(badge);
+            });
+
+            const current = leaders.length;
+            document.getElementById('currentCount').innerText = current;
+            
+            const btn = document.getElementById('finishBtn');
+            if(current === numGroups) {
+                btn.disabled = false;
+                btn.classList.add('btn-success');
+                btn.innerHTML = 'Finaliser la répartition <i class="fas fa-check-double"></i>';
+            } else {
+                btn.disabled = true;
+                btn.classList.remove('btn-success');
+                btn.innerHTML = `Encore ${numGroups - current} chef(s) à choisir <i class="fas fa-user-plus"></i>`;
+            }
+        }
+
+        function generate() {
+            sessionStorage.setItem("leaders", JSON.stringify(leaders));
+            const btn = document.getElementById('finishBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Génération en cours...';
+            
+            // REDIRECTION CORRIGÉE : Point vers "resultat.html" sans "s"
+            setTimeout(() => {
+                window.location.href = "resume.html"; 
+            }, 800);
+        }
+
+        updateUI(); 
+    </script>
+</body>
+</html>

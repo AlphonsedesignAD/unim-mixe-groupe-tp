@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIM-RDC | Liste Officielle des Groupes</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --unimar-blue: #004e92;
+            --unimar-red: #cc0000;
+            --unimar-gold: #f39c12;
+            --print-bg: #525659;
+        }
+
+        /* Configuration de la page pour écran */
+        body { 
+            background: var(--print-bg); 
+            margin: 0; 
+            padding: 40px 20px; 
+            font-family: "Segoe UI", "Arial", sans-serif; 
+        }
+        
+        .a4-page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: auto;
+            padding: 15mm 20mm;
+            box-sizing: border-box;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+            position: relative;
+            border: 1px solid #ddd;
+        }
+
+        /* Barre de navigation Pro */
+        .print-nav { 
+            position: fixed; 
+            top: 20px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            display: flex; 
+            gap: 15px; 
+            z-index: 1000;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-action { 
+            background: white; 
+            color: var(--unimar-blue); 
+            border: none; 
+            padding: 10px 18px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            border-radius: 25px; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .btn-action:hover {
+            background: var(--unimar-gold);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* En-tête Académique */
+        .official-header { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 2px double var(--unimar-blue);
+            padding-bottom: 15px;
+        }
+        
+        .logo-side { width: 18%; text-align: center; }
+        .logo-side img { width: 85px; height: auto; }
+        
+        .header-text { width: 64%; text-align: center; }
+        .header-text p { margin: 2px 0; font-size: 10px; font-weight: bold; color: #333; }
+        .header-text h1 { margin: 5px 0; font-size: 17px; color: var(--unimar-red); font-weight: 900; }
+        .header-text h2 { margin: 2px 0; font-size: 19px; color: var(--unimar-blue); }
+        
+        .campus-name { color: var(--unimar-blue); font-size: 12px !important; letter-spacing: 1px; }
+        .arrete { font-size: 8px !important; color: #777; font-weight: normal !important; margin-top: 5px !important; font-style: italic; }
+
+        .domaine-box { 
+            background: #eee;
+            margin: 15px 0; 
+            padding: 8px; 
+            font-weight: 800; 
+            font-size: 13px; 
+            text-align: center;
+            border: 1px solid #000;
+        }
+
+        .title-banner { 
+            background: var(--unimar-blue); 
+            color: white; 
+            padding: 12px; 
+            font-weight: 800; 
+            font-size: 15px; 
+            margin: 15px 0; 
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .info-section { 
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            border-left: 4px solid var(--unimar-gold);
+            padding-left: 15px;
+        }
+
+        /* Style des Tableaux */
+        .table-group { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-bottom: 25px; 
+            page-break-inside: avoid;
+        }
+        
+        .group-header { 
+            background: #f1f1f1; 
+            border: 2px solid #000;
+        }
+
+        .group-header td { 
+            padding: 10px; 
+            font-weight: 900; 
+            font-size: 14px;
+            color: var(--unimar-blue);
+        }
+        
+        .student-row td { 
+            border: 1px solid #333; 
+            padding: 8px 12px; 
+            font-size: 12px; 
+        }
+        
+        .col-id { width: 35px; text-align: center; background: #fafafa; font-weight: bold; }
+        .name-cell { text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .badge-chef { 
+            float: right;
+            background: var(--unimar-blue);
+            color: white;
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Pied de page pour signature */
+        .signature-area {
+            margin-top: 40px;
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50px;
+        }
+        .sig-box { text-align: center; font-size: 12px; font-weight: bold; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .a4-page { box-shadow: none; margin: 0; width: 100%; border: none; }
+            .print-nav { display: none; }
+            .btn-action { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="print-nav">
+    <button class="btn-action" onclick="window.location.reload();">
+        <i class="fas fa-random"></i> Re-mélanger
+    </button>
+    <button class="btn-action" onclick="window.print()">
+        <i class="fas fa-print"></i> Imprimer PDF
+    </button>
+    <button class="btn-action" onclick="window.location.href='index.html'">
+        <i class="fas fa-home"></i> Accueil
+    </button>
+</div>
+
+<div class="a4-page">
+    <div class="official-header">
+        <div class="logo-side"><img src="img/cropped-UNIM-RDC.png" alt="Logo"></div>
+        <div class="header-text">
+            <p>REPUBLIQUE DEMOCRATIQUE DU CONGO</p>
+            <h1>UNIVERSITE DES MARTYRS DU CONGO</h1>
+            <p class="campus-name">CAMPUS LAURENT DESIRE KABILA - GOMA</p>
+            <p class="arrete">Arrêté ministériel N°435/MINESU/CAB.MIN/MND/RMM/2023</p>
+            <div class="domaine-box">FACULTÉ DES SCIENCES ET TECHNOLOGIES</div>
+        </div>
+        <div class="logo-side"><img src="img/cropped-UNIM-RDC.png" alt="Logo"></div>
+    </div>
+
+    <div class="title-banner">LISTE OFFICIELLE DES GROUPES DE TRAVAIL</div>
+
+    <div class="info-section">
+        <strong>COURS :</strong> <span id="course-name" style="text-transform: uppercase;">...</span><br>
+        <strong>PROMOTION :</strong> <span id="promo-display">...</span><br>
+        <strong>ANNÉE ACADÉMIQUE :</strong> 2025-2026
+    </div>
+
+    <div id="container-groupes">
+        </div>
+
+    <div class="signature-area">
+        <div class="sig-box">
+            Fait à Goma, le <span id="current-date"></span><br><br><br>
+            Le Secrétariat Académique
+        </div>
+    </div>
+</div>
+
+<script>
+    function genererListes() {
+        // 1. Récupération des données
+        const students = JSON.parse(sessionStorage.getItem("students") || "[]");
+        const leaders = JSON.parse(sessionStorage.getItem("leaders") || "[]");
+        const promo = sessionStorage.getItem("promoName") || "L1 LMD";
+        const course = sessionStorage.getItem("courseName") || "Informatique Générale";
+        const nGroupes = parseInt(sessionStorage.getItem("numGroups") || "2");
+
+        // Remplissage des infos
+        document.getElementById("promo-display").innerText = promo;
+        document.getElementById("course-name").innerText = course;
+        document.getElementById("current-date").innerText = new Date().toLocaleDateString('fr-FR');
+
+        if (students.length === 0) {
+            document.getElementById("container-groupes").innerHTML = "<p style='color:red; text-align:center;'>Aucun étudiant trouvé dans la mémoire.</p>";
+            return;
+        }
+
+        // 2. Logique de répartition
+        let membresSimples = students
+            .filter(s => !leaders.includes(s))
+            .sort(() => Math.random() - 0.5);
+
+        let groupes = Array.from({ length: nGroupes }, () => []);
+
+        // Assigner les chefs
+        leaders.forEach((chef, i) => {
+            if (i < nGroupes) {
+                groupes[i].push({ nom: chef, role: 'CHEF' });
+            }
+        });
+
+        // Distribuer les autres
+        membresSimples.forEach((m, i) => {
+            groupes[i % nGroupes].push({ nom: m, role: 'MEMBRE' });
+        });
+
+        // 3. Rendu visuel
+        let html = "";
+        groupes.forEach((groupe, index) => {
+            html += `
+            <table class="table-group">
+                <tr class="group-header">
+                    <td colspan="2"><i class="fas fa-users"></i> GROUPE N°${index + 1}</td>
+                </tr>`;
+            
+            groupe.forEach((p, idx) => {
+                html += `
+                <tr class="student-row">
+                    <td class="col-id">${idx + 1}</td>
+                    <td class="name-cell">
+                        ${p.nom} 
+                        ${p.role === 'CHEF' ? `
+                            <span class="badge-chef">
+                                <i class="fas fa-crown"></i> Chef de Groupe
+                            </span>` : ''}
+                    </td>
+                </tr>`;
+            });
+            html += `</table>`;
+        });
+
+        document.getElementById("container-groupes").innerHTML = html;
+    }
+
+    window.onload = genererListes;
+</script>
+
+</body>
+</html>

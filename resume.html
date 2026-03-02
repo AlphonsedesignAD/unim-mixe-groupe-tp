@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIMAR - Résumé de la Session</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --unimar-blue: #004e92;
+            --unimar-blue-dark: #003366;
+            --unimar-gold: #f39c12;
+            --unimar-gold-light: #f1c40f;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+            --slate-500: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+
+        .summary-card {
+            background: var(--white);
+            width: 90%;
+            max-width: 550px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 78, 146, 0.15);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border-top: 6px solid var(--unimar-gold);
+        }
+
+        /* Filigrane décoratif en arrière-plan */
+        .summary-card::after {
+            content: "\f19d"; 
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 150px;
+            color: rgba(0, 78, 146, 0.03);
+            pointer-events: none;
+        }
+
+        h2 {
+            color: var(--unimar-blue);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 800;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            background: #f8fbff;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #e1e8f0;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--unimar-blue);
+            background: var(--white);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--slate-500);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--unimar-blue);
+        }
+
+        .leaders-section {
+            background: #fdfcf0;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 35px;
+            border-left: 5px solid var(--unimar-gold);
+        }
+
+        .leaders-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--unimar-blue-dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .leaders-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .leader-tag {
+            background: var(--white);
+            border: 1px solid var(--unimar-blue);
+            color: var(--unimar-blue);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-mix {
+            width: 100%;
+            background: var(--unimar-blue);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(0, 78, 146, 0.2);
+        }
+
+        .btn-mix:hover {
+            background: var(--unimar-blue-dark);
+            box-shadow: 0 15px 25px rgba(0, 78, 146, 0.3);
+            transform: scale(1.02);
+        }
+
+        .btn-mix i {
+            color: var(--unimar-gold);
+            font-size: 1.2rem;
+        }
+
+        .re-edit {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .re-edit a {
+            color: var(--slate-500);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .re-edit a:hover {
+            color: var(--unimar-blue);
+        }
+
+        /* Animation de pulsation pour l'icône magic */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .fa-wand-magic-sparkles {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="summary-card" data-aos="zoom-in" data-aos-duration="800">
+        <h2><i class="fas fa-clipboard-check"></i> Prêt pour le mixage</h2>
+
+        <div class="stats-grid">
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-label">Total Étudiants</div>
+                <div class="stat-value" id="count-students">0</div>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-label">Nombre de Groupes</div>
+                <div class="stat-value" id="count-groups">0</div>
+            </div>
+        </div>
+
+        <div class="leaders-section" data-aos="fade-up" data-aos-delay="400">
+            <div class="leaders-header">
+                <i class="fas fa-crown" style="color:var(--unimar-gold)"></i> Chefs de groupe désignés
+            </div>
+            <div class="leaders-tags" id="leaders-list">
+                </div>
+        </div>
+
+        <button class="btn-mix" onclick="startMixing()">
+            Générer les listes finales <i class="fas fa-wand-magic-sparkles"></i>
+        </button>
+
+        <div class="re-edit">
+            <a href="chefs.html"><i class="fas fa-arrow-left"></i> Retour à la désignation</a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialisation des animations
+        AOS.init({ once: true });
+
+        // 1. Récupération des données sécurisée
+        const students = JSON.parse(sessionStorage.getItem("students") || "[]");
+        const numGroups = parseInt(sessionStorage.getItem("numGroups") || "0");
+        const leaders = JSON.parse(sessionStorage.getItem("leaders") || "[]");
+
+        // 2. Mise à jour des compteurs
+        document.getElementById("count-students").innerText = students.length;
+        document.getElementById("count-groups").innerText = numGroups;
+
+        // 3. Affichage élégant des leaders
+        const container = document.getElementById("leaders-list");
+        if(leaders.length > 0) {
+            leaders.forEach(name => {
+                const tag = document.createElement("div");
+                tag.className = "leader-tag";
+                tag.innerHTML = `<i class="fas fa-user-check" style="color:var(--unimar-gold)"></i> ${name}`;
+                container.appendChild(tag);
+            });
+        } else {
+            container.innerHTML = "<em style='color:#94a3b8; font-size:0.9rem;'>Aucun chef spécifique sélectionné (répartition aléatoire).</em>";
+        }
+
+        // 4. Logique de mixage et redirection
+        function startMixing() {
+            const btn = document.querySelector('.btn-mix');
+            
+            // Verrouillage du bouton
+            btn.style.pointerEvents = "none";
+            btn.style.opacity = "0.8";
+            btn.innerHTML = '<i class="fas fa-sync fa-spin" style="color:white"></i> Mixage intelligent...';
+            
+            // Petit délai pour l'effet "calcul"
+            setTimeout(() => {
+                // Redirection vers le fichier resultat.html (orthographe exacte de ton VS Code)
+                window.location.href = "resultat.html";
+            }, 1500);
+        }
+
+        // Vérification de sécurité : si pas de données, retour au début
+        if(students.length === 0) {
+            console.warn("Aucune donnée trouvée. Redirection...");
+            // window.location.href = "index.html"; // Optionnel
+        }
+    </script>
+</body>
+</html>
